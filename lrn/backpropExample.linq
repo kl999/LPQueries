@@ -18,7 +18,7 @@ void Main()
 			W = 0.3,
 		},
 		B = 3,
-		ActivationFunc = x => 1/(1 - Math.Pow(Math.E, -x)),
+		ActivationFunc = x => 1/(1 + Math.Pow(Math.E, -x)),
 	};
 	var output = new N
 	{
@@ -28,13 +28,17 @@ void Main()
 			W = 0.2,
 		},
 		B = 1,
-		ActivationFunc = x => 1/(1 - Math.Pow(Math.E, -x)),
+		ActivationFunc = x => 1/(1 + Math.Pow(Math.E, -x)),
 	};
+	var expected = 0.3;
 	
 	output.Calculate();
 	output.Dump();
 	
+	var loss = Math.Pow(expected - output.A, 2);
+	
 	$"Output: {output.A}".Dump();
+	$"Expected: {expected}, Loss: {loss}".Dump();
 }
 
 class N
@@ -66,3 +70,15 @@ class Con
 		result = X.A * W;
 	}
 }
+
+/*
+a(x1 * w1 + b1) = x2
+a(x2 * w2 + b2) = o
+(e - o) ^ 2 = l
+
+o' = 2(e - o) * -1
+x2' = -2(e - o) * a(x2 * w2 + b2)' =
+	-2(e - o) * a'(x2 * w2 + b2) * w2
+w2' = -2(e - o) * a'(x2 * w2 + b2) * x2
+b2' = -2(e - o) * a'(x2 * w2 + b2) * 1
+*/

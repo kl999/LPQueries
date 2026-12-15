@@ -1,0 +1,11 @@
+# Cargo build output
+target/
+
+# rustfmt backups
+**/*.rs.bk
+
+# Debug info (MSVC)
+*.pdb
+
+# Puzzle input
+real
